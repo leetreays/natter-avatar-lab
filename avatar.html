@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Natter — Unified Avatar Lab V4</title>
+<title>Natter — Unified Avatar Lab V5</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#f5f9ff;background:radial-gradient(ellipse at 100% 0,#33254b,transparent 55%),linear-gradient(155deg,#0b152e,#14283c 50%,#10182e);min-height:100vh;font:600 16px ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif}
+body{margin:0;color:#f5f9ff;background:radial-gradient(ellipse at 100% 0,#33254b,transparent 55%),linear-gradient(155deg,#0b152e,#14283c 50%,#10182e);min-height:100vh;font:600 16px NatterNunito,ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif}
 main{max-width:700px;margin:auto;padding:14px 18px 40px}
 header{display:flex;justify-content:space-between;align-items:center;color:#b6c5dd;letter-spacing:1.2px;font-weight:800;font-size:11px}
 header img{height:34px;max-width:95px;object-fit:contain}
@@ -24,10 +24,10 @@ a{color:#9ad6ff}
 .promise{color:#e3edfa;margin:0;font-size:15px}
 .error{color:#ffcdba}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.characters{grid-template-columns:repeat(5,minmax(0,1fr))}
+.characters{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:640px){.characters{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.characters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-button{min-height:44px;border-radius:16px;border:1px solid #52708c;background:#101e34;color:#f5f9ff;padding:10px 5px;font:800 15px ui-rounded,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+button{min-height:44px;border-radius:16px;border:1px solid #52708c;background:#101e34;color:#f5f9ff;padding:10px 5px;font:800 15px NatterNunito,ui-rounded,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
 button[aria-pressed=true]{border-color:#3daaf3;box-shadow:inset 0 0 0 1px #3daaf3;background:#203f61}
 button:focus-visible{outline:2px solid white;outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
@@ -43,6 +43,7 @@ button:disabled{opacity:.5;cursor:default}
 .bubble[data-character=lumo] img{width:155%;height:155%;left:-53%;top:-3%}
 .bubble[data-character=pixl] img{width:160%;height:160%;left:-43%;top:-1%}
 .bubble[data-character=miri] img{width:190%;height:190%;left:-19%;top:-25%}
+.bubble[data-character=croft] img{width:200%;height:200%;left:-3%;top:-9%}
 .full{width:100%;margin-top:8px}
 summary{cursor:pointer;font-weight:800;color:#b7cde3}
 input{max-width:100%;font:inherit;font-size:13px}
@@ -56,7 +57,7 @@ input{max-width:100%;font:inherit;font-size:13px}
   <header>
     <strong id="wordmark">Natter</strong>
     <img id="logo" alt="Natter" hidden>
-    <span>AVATAR LAB · V4</span>
+    <span>AVATAR LAB · V5</span>
   </header>
   <h1 id="heading">Make Zeev your own</h1>
   <p>Choose a character, colour, expression and accessory.</p>
@@ -67,6 +68,8 @@ input{max-width:100%;font:inherit;font-size:13px}
     <p id="lumoStatus" class="caption" role="status" hidden></p>
     <p id="pixlStatus" class="caption" role="status" hidden></p>
     <p id="miriStatus" class="caption" role="status" hidden></p>
+    <p id="croftStatus" class="caption" role="status" hidden></p>
+    <p id="zeevStatus" class="caption" role="status" hidden></p>
     <details id="setup">
       <summary>Brim artwork setup</summary>
       <p class="caption">Import the original Natter branch ZIP once on this browser. Only the 27 Brim artwork files, font and logo are read. They are not uploaded to GitHub or a server by this page.</p>
@@ -117,7 +120,8 @@ input{max-width:100%;font:inherit;font-size:13px}
     </section>
   </div>
 
-  <p class="caption">Preview only — nothing is saved to an account. <a href="./zeev.html">Original Zeev lab</a> · <a href="./lumo.html?v=6">Lumo lab</a> · <a href="./pixl.html?v=10-colourways">Pixl lab</a> · <a href="./Miri.html?v=4-colourways">Miri lab</a> · <a href="./AVATAR_STANDARD.md">Avatar standard</a></p>
+  <section class="card"><h2>Flutter asset handoff</h2><p class="caption" id="exportCount" role="status">Loading artwork…</p><button id="exportAll" class="full" disabled>Export all 162 approved assets (.zip)</button><p class="caption" id="exportStatus" role="status" aria-live="polite">All six character sets must load before export. The ZIP contains artwork and a stable selection manifest only; nothing is uploaded or saved to an account.</p></section>
+  <p class="caption">Preview only — nothing is saved to an account. <a href="./zeev.html">Original Zeev lab</a> · <a href="./lumo.html?v=6">Lumo lab</a> · <a href="./pixl.html?v=10-colourways">Pixl lab</a> · <a href="./Miri.html?v=4-colourways">Miri lab</a> · <a href="./Croft.html?v=4-colourways">Croft lab</a> · <a href="./AVATAR_STANDARD.md">Avatar standard</a></p>
 </main>
 <iframe id="source" title="Original Zeev artwork source" hidden></iframe>
 <script>
@@ -138,7 +142,8 @@ const roster={
   brim:{name:'Brim',colours:[{id:'violet',swatch:'#9970ed'},{id:'blue',swatch:'#39a7ef'},{id:'mint',swatch:'#64d9bb'}],default:'violet'},
   lumo:{name:'Lumo',colours:[{id:'sapphire',swatch:'#537cf0'},{id:'amethyst',swatch:'#9856d6'},{id:'amber',swatch:'#e9ab43'}],default:'sapphire'},
   pixl:{name:'Pixl',colours:[{id:'moongold',swatch:'#efb84e'},{id:'rosewood',swatch:'#b96081'},{id:'midnight',swatch:'#35435d'}],default:'moongold'},
-  miri:{name:'Miri',colours:[{id:'blush',swatch:'#da7893'},{id:'lilac',swatch:'#b7a1df'},{id:'apricot',swatch:'#efad89'}],default:'blush'}
+  miri:{name:'Miri',colours:[{id:'blush',label:'Blush Pink',swatch:'#da7893'},{id:'lilac',label:'Lilac Cream',swatch:'#b7a1df'},{id:'apricot',label:'Soft Apricot',swatch:'#efad89'}],default:'blush'},
+  croft:{name:'Croft',colours:[{id:'moss',label:'Moss / Sage',swatch:'#82975b'},{id:'earth',label:'Earthy Brown / Stone',swatch:'#876343'},{id:'lantern',label:'Lantern Dusk',swatch:'#b96330'}],default:'moss'}
 };
 
 const sets=Object.fromEntries(Object.keys(roster).map(id=>[id,new Map()]));
@@ -178,10 +183,11 @@ function characters(){
     const url=sets[id].get(`${c.default}_friendly_none`);
     if(url){const i=new Image();i.alt='';i.src=url;b.prepend(i);}
     if(!available&&id==='brim')b.append(' · import');
-    if(!available&&id!=='brim')b.append(` · ${$('#'+id+'Status').hidden?'loading':'unavailable'}`);
+    if(!available&&id!=='brim')b.append(` · ${$('#'+id+'Status')?.hidden!==false?'loading':'unavailable'}`);
     if(id!=='brim'&&!available)b.disabled=true;
     el.append(b);
   }
+  updateExport();
 }
 
 function switchCharacter(id){
@@ -204,7 +210,7 @@ function makeChoices(){
     const el=$('#'+group); el.replaceChildren();
     for(const v of values){
       const id=v.id||v;
-      const b=choiceButton(title(id),s[group]===id,()=>{s[group]=id; render();});
+      const b=choiceButton(v.label||title(id),s[group]===id,()=>{s[group]=id; render();});
       b.dataset.value=id;
       if(v.swatch){const sw=document.createElement('span');sw.className='swatch';sw.style.background=v.swatch;b.prepend(sw);b.className='colour-button';}
       el.append(b);
@@ -447,21 +453,35 @@ $('#save').onclick=()=>{
   const a=document.createElement('a'); a.href=url;
   let ext='png'; if(url.startsWith('data:image/webp;')) ext='webp'; else if(url.startsWith('data:image/png;')) ext='png';
   let prefix=current;
-  if(current==='zeev') prefix='zeev_v4';
+  if(current==='zeev') prefix='zeev_v3';
   if(current==='lumo') prefix='lumo_v6';
   if(current==='pixl') prefix='pixl_v10';
   if(current==='miri') prefix='miri_v4';
+  if(current==='croft') prefix='croft_v4';
   if(current==='brim'){
     a.download=brimFiles.find(f=>f.key===key()).file.split('/').pop(); a.click(); return;
   }
   a.download=`${prefix}_${key()}.${ext}`; a.click();
 };
 
+
+const cropSpecs={brim:{scale:1.55,left:-.4675,top:-.077},zeev:{scale:1.65647059,left:-.18,top:-.07},lumo:{scale:1.55,left:-.53,top:-.03},pixl:{scale:1.6,left:-.43,top:-.01},miri:{scale:1.9,left:-.19,top:-.25},croft:{scale:2,left:-.03,top:-.09}};
+let exporting=false;
+function expectedKeys(id){return roster[id].colours.flatMap(c=>expressions.flatMap(e=>accessories.map(a=>`${c.id}_${e}_${a}`)));}
+function updateExport(){const ready=Object.keys(roster).reduce((n,id)=>n+expectedKeys(id).filter(k=>sets[id].has(k)).length,0);$('#exportCount').textContent=`${ready} of 162 artwork combinations loaded`;$('#exportAll').disabled=exporting||ready!==162;}
+const encoder=new TextEncoder();
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n&1)?(0xedb88320^(n>>>1)):(n>>>1);return n>>>0;});
+function crc32(bytes){let n=0xffffffff;for(const b of bytes)n=(n>>>8)^crcTable[(n^b)&255];return (n^0xffffffff)>>>0;}
+function zipStore(entries){const locals=[],central=[];let offset=0,centralLength=0;for(const [name,bytes] of entries){const n=encoder.encode(name),crc=crc32(bytes);const local=new Uint8Array(30+n.length),l=new DataView(local.buffer);l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(12,0x5c8a,true);l.setUint32(14,crc,true);l.setUint32(18,bytes.length,true);l.setUint32(22,bytes.length,true);l.setUint16(26,n.length,true);local.set(n,30);locals.push(local,bytes);const c=new Uint8Array(46+n.length),v=new DataView(c.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint16(14,0x5c8a,true);v.setUint32(16,crc,true);v.setUint32(20,bytes.length,true);v.setUint32(24,bytes.length,true);v.setUint16(28,n.length,true);v.setUint32(42,offset,true);c.set(n,46);central.push(c);centralLength+=c.length;offset+=local.length+bytes.length;}const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,entries.length,true);e.setUint16(10,entries.length,true);e.setUint32(12,centralLength,true);e.setUint32(16,offset,true);return new Blob([...locals,...central,end],{type:'application/zip'});}
+async function exportAll(){if(exporting||Object.keys(roster).some(id=>sets[id].size!==27||expectedKeys(id).some(k=>!sets[id].has(k))))return;exporting=true;updateExport();const notice=$('#exportStatus');notice.classList.remove('error');try{const entries=[],manifest={schemaVersion:1,artworkCount:162,characters:{}};const prefixes={brim:'brim_v1',zeev:'zeev_v3',lumo:'lumo_v6',pixl:'pixl_v10',miri:'miri_v4',croft:'croft_v4'};for(const [id,c] of Object.entries(roster)){const record={name:c.name,defaultColour:c.default,colours:c.colours.map(x=>({id:x.id,label:x.label||title(x.id),swatch:x.swatch})),portrait:cropSpecs[id],assets:{}};manifest.characters[id]=record;for(const k of expectedKeys(id)){const response=await fetch(sets[id].get(k));if(!response.ok)throw Error('Cannot read '+id+' '+k);const bytes=new Uint8Array(await response.arrayBuffer());const png=bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71;const webp=String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP';if(!png&&!webp)throw Error('Unknown image format: '+id+' '+k);const ext=png?'png':'webp';const name=id==='brim'?brimFiles.find(x=>x.key===k).file:`assets/avatar_prototype/${prefixes[id]}_${k}.${ext}`;if(id==='brim'&&!webp)throw Error('Brim original artwork must be WebP');entries.push([name,bytes]);record.assets[k]=name;notice.textContent=`Packing ${entries.length} of 162 approved assets…`;}}entries.push(['assets/avatar_prototype/avatar_manifest.json',encoder.encode(JSON.stringify(manifest,null,2)+'\n')]);const url=URL.createObjectURL(zipStore(entries));const a=document.createElement('a');a.href=url;a.download='Natter-Avatar-Assets-V5.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);notice.textContent='162 images and the Flutter selection manifest packaged. Check your browser downloads.';}catch(e){notice.classList.add('error');notice.textContent='Export failed: '+e.message;}finally{exporting=false;updateExport();}}
+$('#exportAll').onclick=exportAll;
+
 characters();
-buildZeev().catch(e=>{if(current==='zeev'){ $('#status').textContent='Zeev: '+e.message; $('#status').classList.add('error'); }});
+buildZeev().catch(e=>{const notice=$('#zeevStatus');notice.textContent='Zeev: '+e.message;notice.hidden=false;characters();if(current==='zeev'){ $('#status').textContent='Zeev: '+e.message; $('#status').classList.add('error'); }});
 buildEmbeddedLab('lumo','./lumo.html?v=6','Lumo V6').catch(e=>{ const notice=$('#lumoStatus'); notice.textContent='Lumo: '+e.message; notice.hidden=false; characters(); });
 buildEmbeddedLab('pixl','./pixl.html?v=10-colourways','Pixl V10').catch(e=>{ const notice=$('#pixlStatus'); notice.textContent='Pixl: '+e.message; notice.hidden=false; characters(); });
 buildEmbeddedLab('miri','./Miri.html?v=4-colourways','Miri V4').catch(e=>{ const notice=$('#miriStatus'); notice.textContent='Miri: '+e.message; notice.hidden=false; characters(); });
+buildEmbeddedLab('croft','./Croft.html?v=4-colourways','Croft V4').catch(e=>{ const notice=$('#croftStatus'); notice.textContent='Croft: '+e.message; notice.hidden=false; characters(); });
 storage('get').then(async pack=>{ if(pack){ await installBrim(pack); $('#importStatus').textContent='Original Brim artwork loaded from this browser.'; } }).catch(e=>console.warn('No cached Brim pack',e));
 </script>
 </body>
